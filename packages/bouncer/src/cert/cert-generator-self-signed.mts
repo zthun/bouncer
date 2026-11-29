@@ -15,9 +15,22 @@ import { ZBouncerConfigSecurityBuilder } from "../config/config-security.mjs";
 import { type IZBouncerCert, ZBouncerCertBuilder } from "./cert.mjs";
 import type { IZBouncerCertGenerator } from "./cert-generator.mjs";
 
+/**
+ * Uses the `openssl` executable on PATH to create a self-signed TLS certificate
+ * and a 2048-bit RSA key. Each certificate is valid for one day.
+ */
 export class ZBouncerCertGeneratorSelfSigned implements IZBouncerCertGenerator {
   private _logger: IZLogger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _security -
+   *        The certificate subject fields. Pass `undefined` to use the
+   *        defaults from {@link ZBouncerConfigSecurityBuilder}.
+   * @param logger -
+   *        The logger for certificate generation messages.
+   */
   public constructor(
     private readonly _security = new ZBouncerConfigSecurityBuilder().build(),
     logger: IZLogger,
@@ -25,6 +38,15 @@ export class ZBouncerCertGeneratorSelfSigned implements IZBouncerCertGenerator {
     this._logger = new ZLoggerContext("ZBouncerCertGeneratorOpenSsl", logger);
   }
 
+  /**
+   * Generates a new key and certificate in a temporary directory and removes
+   * the directory after reading both files.
+   *
+   * @returns
+   *        A promise that resolves to the PEM-encoded key and certificate.
+   * @throws
+   *        The promise rejects if OpenSSL fails or temporary file operations fail.
+   */
   public async generate(): Promise<IZBouncerCert> {
     const { country, state, city, organization, domain } = this._security;
 

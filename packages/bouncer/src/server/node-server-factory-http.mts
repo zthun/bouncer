@@ -10,24 +10,26 @@ import type {
 } from "./node-server-factory.mjs";
 
 /**
- * Represents a server factory for http services.
+ * Creates a Node.js HTTP listener with the supplied request handler.
  */
 export class ZBouncerNodeServerFactoryHttp implements IZBouncerNodeServerFactory {
+  /** {@inheritDoc IZBouncerNodeServerFactory.name} */
   public name = "Http";
 
   /**
    * Initializes a new instance of this object.
    *
    * @param _config -
-   *        The server config.
+   *        The listener settings. The port defaults to 80.
    * @param _handler -
-   *        The handler for incoming requests.
+   *        The handler for incoming requests and upgrades.
    */
   public constructor(
     private readonly _config: IZBouncerConfigServer,
     private readonly _handler: IZBouncerRequestHandler,
   ) {}
 
+  /** {@inheritDoc IZBouncerNodeServerFactory.create} */
   public async create(): Promise<NodeServerLike> {
     return new Promise((resolve, reject) => {
       const port = firstDefined(80, this._config.port);

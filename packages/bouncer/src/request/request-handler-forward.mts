@@ -34,7 +34,8 @@ import {
 } from "./request-status.mjs";
 
 /**
- * A request handler that forwards request to different domain endpoints.
+ * Routes HTTP requests and WebSocket upgrades to upstream services by host
+ * and path.
  */
 export class ZBouncerRequestHandlerForward implements IZBouncerRequestHandler {
   private _logger: IZLogger;
@@ -43,7 +44,9 @@ export class ZBouncerRequestHandlerForward implements IZBouncerRequestHandler {
    * Initializes a new instance of this object.
    *
    * @param _domains -
-   *        The domain configurations to forward to.
+   *        The route map keyed by exact Host header values.
+   * @param logger -
+   *        The logger for routing and upstream errors.
    */
   public constructor(
     private readonly _domains: ZBouncerDomainMap,
@@ -131,6 +134,15 @@ export class ZBouncerRequestHandlerForward implements IZBouncerRequestHandler {
     }
   }
 
+  /**
+   * Streams a matching upstream response to the client or returns 404 when
+   * the route is missing or blocked.
+   *
+   * @param req -
+   *        The incoming HTTP request.
+   * @param res -
+   *        The response to the client.
+   */
   public handle(req: IncomingMessage, res: ServerResponse) {
     const method = firstDefined("GET", req.method).toUpperCase();
     const url = this._findRoute(req);
@@ -179,6 +191,17 @@ export class ZBouncerRequestHandlerForward implements IZBouncerRequestHandler {
     });
   }
 
+  /**
+   * Opens an upstream WebSocket connection and pipes data between both
+   * sockets when the upstream accepts the upgrade.
+   *
+   * @param req -
+   *        The incoming upgrade request.
+   * @param socket -
+   *        The client socket to upgrade.
+   * @param head -
+   *        Client bytes buffered after the request headers.
+   */
   public upgrade(req: IncomingMessage, socket: Duplex, head: Buffer) {
     const url = this._findRoute(req);
 

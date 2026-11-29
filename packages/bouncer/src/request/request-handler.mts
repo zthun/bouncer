@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Duplex } from "node:stream";
 
 /**
- * Represents an object that can handle an incoming request.
+ * Handles HTTP requests and WebSocket upgrades for a proxy listener.
  */
 export interface IZBouncerRequestHandler {
   /**
@@ -11,19 +11,19 @@ export interface IZBouncerRequestHandler {
    * @param req -
    *        The incoming request message.
    * @param res -
-   *        The server object to send back information to.
+   *        The response used to send headers and content to the client.
    */
   handle(req: IncomingMessage, res: ServerResponse): void;
 
   /**
-   * Handles websocket upgrade requests.
+   * Handles a WebSocket upgrade request.
    *
    * @param req -
    *        The incoming request message.
    * @param socket -
    *        The socket being upgraded.
    * @param head -
-   *        Any buffered bytes from the upgrade request.
+   *        Bytes already read from the socket after the request headers.
    */
   upgrade(req: IncomingMessage, socket: Duplex, head: Buffer): void;
 }

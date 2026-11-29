@@ -1,11 +1,16 @@
 import { type IZBouncerCert } from "./cert.mjs";
 
 /**
- * Represents an factory that can generate a certificate.
+ * Supplies TLS credentials when an HTTPS server starts.
  */
 export interface IZBouncerCertGenerator {
   /**
-   * Generates the appropriate bouncer certificate.
+   * Obtains the credentials for an HTTPS server.
+   *
+   * @returns
+   *        A promise that resolves to the TLS credentials.
+   * @throws
+   *        The promise rejects if the credentials cannot be obtained.
    */
   generate(): Promise<IZBouncerCert>;
 }

@@ -7,20 +7,18 @@ import {
 } from "./config-server.mjs";
 
 /**
- * Represents the configuration for the bounder service.
+ * The configuration for a Bouncer instance.
  */
 export interface IZBouncerConfig {
   /**
-   * The collection of servers to run.
-   *
-   * Servers are built by type.  If you have two servers with an identical
-   * protocol, then those configs are merged in a last one wins priority.
+   * The listeners to start. The configuration builder combines entries by
+   * protocol and gives later values precedence when fields overlap.
    */
   servers: IZBouncerConfigServer[];
 }
 
 /**
- * A builder for a bouncer config object.
+ * Builds a Bouncer configuration with at most one listener per protocol.
  */
 export class ZBouncerConfigBuilder {
   private _http: IZBouncerConfigServer | undefined = undefined;
@@ -54,11 +52,13 @@ export class ZBouncerConfigBuilder {
   }
 
   /**
-   * Merges the server configs into the existing config.
+   * Adds or merges listener settings by protocol.
    *
    * @param server -
-   *        A list of servers or a single server to merge
-   *        into the config.
+   *        A listener configuration or an array of configurations to merge
+   *        in order. Each configuration must have a supported protocol.
+   * @returns
+   *        This builder.
    */
   public server(server: IZBouncerConfigServer | IZBouncerConfigServer[]) {
     // Servers are merged via their types.
@@ -72,10 +72,11 @@ export class ZBouncerConfigBuilder {
   }
 
   /**
-   * Assigns the configuration values from a deeply optional config.
+   * Applies partial configuration and defaults new entries to HTTP.
    *
    * @param config -
-   *        The contents of the bouncer config file.
+   *        The configuration to merge, such as the contents of a Bouncer
+   *        configuration file.
    *
    * @returns
    *        This object.
@@ -91,9 +92,9 @@ export class ZBouncerConfigBuilder {
   }
 
   /**
-   * Gets the built configuration.
+   * Builds the configuration, listing HTTP before HTTPS when both are present.
    *
-   * @return
+   * @returns
    *        A deep copy of the built configuration.
    */
   public build(): IZBouncerConfig {

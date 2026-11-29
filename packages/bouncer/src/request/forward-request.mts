@@ -4,8 +4,11 @@ import { request as httpsRequest } from "node:https";
 
 import { firstTruthy } from "@zthun/helpful-fn";
 
+/** Method and headers for an outgoing proxy request. */
 export interface ForwardRequestOptions {
+  /** The outgoing request method. Defaults to `GET`. */
   method?: string;
+  /** The headers to send. The upstream URL supplies the Host header. */
   headers?: OutgoingHttpHeaders;
 }
 

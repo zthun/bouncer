@@ -2,27 +2,27 @@ import type { Server as HttpServer } from "node:http";
 import type { Server as HttpsServer } from "node:https";
 
 /**
- * Represents a type of supported server via the used version of node.
+ * A Node.js HTTP or HTTPS server.
  */
 export type NodeServerLike = HttpServer | HttpsServer;
 
 /**
- * Constructs a NodeServerLike object based on the implementation of this interface.
+ * Creates a Node.js server for use with the proxy lifecycle wrapper.
  */
 export interface IZBouncerNodeServerFactory {
   /**
-   * The name of the server being created.
-   *
-   * This is going to be Http or Https depending on the
-   * server like object that is being returned.
+   * The server name used in lifecycle logs. The built-in factories use
+   * `Http` and `Https`.
    */
   readonly name: string;
 
   /**
-   * Constructs the server.
+   * Creates the server and starts listening.
    *
    * @returns
-   *        The created server.
+   *        A promise that resolves to the listening server.
+   * @throws
+   *        The promise rejects if the server fails to start.
    */
   create(): Promise<NodeServerLike>;
 }

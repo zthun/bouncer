@@ -11,21 +11,22 @@ import type {
 } from "./node-server-factory.mjs";
 
 /**
- * Represents a server factory for http services.
+ * Creates a Node.js HTTPS listener using TLS credentials from a generator.
  */
 export class ZBouncerNodeServerFactoryHttps implements IZBouncerNodeServerFactory {
+  /** {@inheritDoc IZBouncerNodeServerFactory.name} */
   public name = "Https";
 
   /**
    * Initializes a new instance of this object.
    *
+   * @param _config -
+   *        The listener settings. The port defaults to 443.
    * @param _generator -
-   *        The certificate generator.  Https requires
-   *        a certificate and one will be generated for you
-   *        once the server is created.  A new certificate
-   *        is created for each server.
+   *        The source of the key and certificate. The factory calls
+   *        `generate()` each time it creates a server.
    * @param _handler -
-   *        The handler for incoming requests.
+   *        The handler for incoming requests and upgrades.
    */
   public constructor(
     private readonly _config: IZBouncerConfigServer,
@@ -33,6 +34,15 @@ export class ZBouncerNodeServerFactoryHttps implements IZBouncerNodeServerFactor
     private readonly _handler: IZBouncerRequestHandler,
   ) {}
 
+  /**
+   * Obtains TLS credentials and starts the HTTPS listener.
+   *
+   * @returns
+   *        A promise that resolves to the listening HTTPS server.
+   * @throws
+   *        The promise rejects if obtaining credentials or starting the
+   *        listener fails.
+   */
   public async create(): Promise<NodeServerLike> {
     const certificate = await this._generator.generate();
 

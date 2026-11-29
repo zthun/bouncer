@@ -7,43 +7,38 @@ import {
 } from "./config-security.mjs";
 
 /**
- * The type of server that will be running.
+ * The protocol accepted by a proxy listener.
  */
 export enum ZBouncerConfigServerType {
   /**
-   * Http server.
-   *
-   * Mostly used for redirection.
+   * A plain HTTP listener.
    */
   Http = "http",
   /**
-   * Https server.
+   * An HTTPS listener with TLS credentials.
    */
   Https = "https",
 }
 
 /**
- * How the server operates.
+ * How the CLI configures a listener to handle incoming traffic.
  */
 export enum ZBouncerConfigServerHandle {
   /**
-   * Forward requests.
-   *
-   * This is the default and your typical reverse proxy behavior.
+   * Forward requests and upgrades to configured upstreams. This is the default.
    */
   Forward = "forward",
   /**
-   * Redirect to https.
-   *
-   * This is for when you want to setup both
-   * http and https and you want to redirect all
-   * http traffic to https.
+   * Redirect requests to HTTPS and upgrades to WSS.
    */
   Redirect = "redirect",
 }
 
 /**
- * A domain mapping of domains to paths to internal resource.
+ * Maps exact Host header values to request paths and upstream base URLs.
+ *
+ * The forwarding handler checks the requested path and then its parents up
+ * to `/`. A null mapping returns 404. An undefined mapping continues the lookup.
  */
 export type ZBouncerDomainMap = Record<
   string,
@@ -51,45 +46,40 @@ export type ZBouncerDomainMap = Record<
 >;
 
 /**
- * Represents a configuration for a running server.
+ * Settings for a single proxy listener.
  */
 export interface IZBouncerConfigServer {
   /**
    * The type of server.
    *
-   * The default value is {@link ZBouncerConfigServerType.Http}
+   * The default value is {@link ZBouncerConfigServerType.Http}.
    */
   type: ZBouncerConfigServerType;
 
   /**
-   * What this server does.
-   *
-   * The server can act as a reverse proxy or a redirection
-   * to a more secure reverse proxy.
+   * How the CLI handles traffic. Defaults to forwarding.
    */
   handle?: ZBouncerConfigServerHandle;
 
   /**
-   * Port number.
-   *
-   * If this is falsy, the the default port is determined by the server
-   * protocol.
+   * The listening port. Omit it for the protocol default of 80 or 443.
+   * Use 0 to let the operating system pick a port.
    */
   port?: number;
 
   /**
-   * The security for the server.  This is only valid for https servers.
+   * The certificate subject used by the CLI for HTTPS.
    */
   security?: IZBouncerConfigSecurity;
 
   /**
-   * The domain mappings.
+   * The routes used by the forwarding handler. Defaults to an empty map.
    */
   domains: ZBouncerDomainMap;
 }
 
 /**
- * A builder for a server configuration.
+ * Builds settings for one proxy listener, defaulting to HTTP with no routes.
  */
 export class ZBouncerConfigServerBuilder {
   private _config: IZBouncerConfigServer = {
@@ -100,7 +90,8 @@ export class ZBouncerConfigServerBuilder {
   /**
    * Sets the server type.
    *
-   * It's recommended to be explicit and use {@link http} or {@link https} instead.
+   * Use {@link ZBouncerConfigServerBuilder.http} or
+   * {@link ZBouncerConfigServerBuilder.https} to select a specific protocol.
    *
    * @param type -
    *        The server type.
@@ -149,7 +140,7 @@ export class ZBouncerConfigServerBuilder {
    * Sets or removes the port.
    *
    * @param port -
-   *        The port to set.
+   *        The listening port, or `undefined` to use the protocol default.
    *
    * @returns
    *        This object.
@@ -161,10 +152,10 @@ export class ZBouncerConfigServerBuilder {
   }
 
   /**
-   * Merges the security object with the existing security or sets the existing security.
+   * Merges certificate subject fields with the current settings or defaults.
    *
    * @param security -
-   *        The security to merge.
+   *        The subject fields to override. Omit the value to skip the merge.
    *
    * @returns
    *        This object.
@@ -186,17 +177,18 @@ export class ZBouncerConfigServerBuilder {
   }
 
   /**
-   * Sets a host domain path.
+   * Sets a route for a host and path.
    *
    * @param host -
-   *        The domain host.
+   *        The exact Host header value, including any port.
    *
    * @param from -
-   *        The requested path.
+   *        The incoming path to match, starting with `/`.
    *
    * @param to -
-   *        The mapping path.  If this is null, then an invocation to the domain on that
-   *        path will be rejected with a 404.
+   *        The upstream base URL, or null to return a 404 when this route matches.
+   * @returns
+   *        This builder.
    */
   public path(host: string, from: string, to: string | null) {
     this._config.domains[host] = firstDefined({}, this._config.domains[host]);
@@ -220,12 +212,28 @@ export class ZBouncerConfigServerBuilder {
     return this;
   }
 
+  /**
+   * Replaces the current listener settings with a deep copy.
+   *
+   * @param other -
+   *        The complete listener settings to copy.
+   * @returns
+   *        This builder.
+   */
   public copy(other: IZBouncerConfigServer) {
     this._config = structuredClone(other);
 
     return this;
   }
 
+  /**
+   * Applies partial listener settings, merging routes and certificate fields.
+   *
+   * @param other -
+   *        The settings to merge.
+   * @returns
+   *        This builder.
+   */
   public assign(other: ZDeepPartial<IZBouncerConfigServer>) {
     return this.type(firstDefined(this._config.type, other.type))
       .port(firstDefined(this._config.port, other.port))
@@ -234,6 +242,9 @@ export class ZBouncerConfigServerBuilder {
       .domains(other.domains as ZBouncerDomainMap);
   }
 
+  /**
+   * Returns a deep copy of the settings with undefined top-level fields omitted.
+   */
   public build(): IZBouncerConfigServer {
     const clone = structuredClone(this._config);
 
