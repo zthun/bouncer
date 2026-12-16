@@ -1,6 +1,6 @@
 {
   "name": "@zthun/bouncer-cli",
-  "version": "5.0.4",
+  "version": "5.0.5",
   "description": "A declarative reverse proxy server in nodejs.",
   "author": "Anthony Bonta",
   "license": "MIT",
@@ -20,7 +20,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@zthun/bouncer": "^5.0.4",
+    "@zthun/bouncer": "^5.0.5",
     "@zthun/lumberjacky-log": "^4.0.14"
   },
   "devDependencies": {
