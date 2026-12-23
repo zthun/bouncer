@@ -25,10 +25,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@zthun/crumbtrail-fs": "^3.0.6",
-    "@zthun/helpful-fn": "^11.3.1",
-    "@zthun/lumberjacky-log": "^4.0.14",
-    "@zthun/webigail-url": "^5.2.1",
+    "@zthun/crumbtrail-fs": "^3.0.7",
+    "@zthun/helpful-fn": "^11.3.2",
+    "@zthun/lumberjacky-log": "^4.0.15",
+    "@zthun/webigail-url": "^5.2.2",
     "cosmiconfig": "^10.0.1",
     "lodash-es": "^4.18.1"
   },
@@ -38,7 +38,7 @@
     "@zthun/janitor-vite": "^21.2.10",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "files": [
