@@ -28,9 +28,9 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "^5.1.2",
-    "@zthun/janitor-eslint-config": "^21.2.10",
-    "@zthun/janitor-ts-config": "^21.2.8",
-    "@zthun/janitor-vite": "^21.2.10",
+    "@zthun/janitor-eslint-config": "^21.4.0",
+    "@zthun/janitor-ts-config": "^21.3.3",
+    "@zthun/janitor-vite": "^21.3.3",
     "eslint": "^10.17.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
@@ -39,7 +39,7 @@
     "prettier": "^3.10.3",
     "rimraf": "^6.1.6",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "packageManager": "yarn@4.19.0"

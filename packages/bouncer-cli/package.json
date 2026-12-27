@@ -22,14 +22,14 @@
   },
   "dependencies": {
     "@zthun/bouncer": "^5.0.6",
-    "@zthun/lumberjacky-log": "^4.0.15"
+    "@zthun/lumberjacky-log": "^4.0.17"
   },
   "devDependencies": {
-    "@zthun/janitor-ts-config": "^21.2.8",
-    "@zthun/janitor-vite": "^21.2.10",
+    "@zthun/janitor-ts-config": "^21.3.3",
+    "@zthun/janitor-vite": "^21.3.3",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "files": [
