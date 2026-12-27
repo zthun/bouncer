@@ -1,0 +1,68 @@
+variables:
+  - &docker-build
+    image: docker:cli
+    environment:
+      DOCKER_BUILDKIT: "1"
+    when:
+      event: [push, pull_request]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    commands:
+      - docker build --target "$CI_STEP_NAME" --progress=plain .
+  - &node-build
+    image: node:lts
+
+# Only run the pipeline for pushes and pull requests.
+when:
+  event: [push, pull_request, cron]
+
+steps:
+  - name: setup
+    depends_on: []
+    <<: *docker-build
+
+  - name: check
+    depends_on: [setup]
+    <<: *docker-build
+
+  - name: analyze
+    depends_on: [setup]
+    <<: *docker-build
+
+  - name: test
+    depends_on: [setup]
+    <<: *docker-build
+
+  - name: build
+    depends_on: [setup]
+    <<: *docker-build
+
+  - name: release
+    depends_on: [check, analyze, test, build]
+    <<: *node-build
+    when:
+      event: push
+      branch: latest
+    environment:
+      CIRCLE_TOKEN:
+        from_secret: CIRCLE_TOKEN
+    commands:
+      - npm install --global @zthun/janitor-cli
+      - janitor run-circle-pipeline zthun bouncer --branch latest --wait 10m
+
+  - name: sync
+    <<: *docker-build
+    when:
+      event: cron
+    environment:
+      DOCKER_BUILDKIT: "1"
+      DOCKERHUB_USER:
+        from_secret: DOCKERHUB_USER
+      DOCKERHUB_PASSWORD:
+        from_secret: DOCKERHUB_PASSWORD
+    commands:
+      - apk add --no-cache nodejs-lts npm
+      - npm install --global corepack
+      - corepack enable
+      - yarn install
+      - yarn workspace @zthun/bouncer-cli sync

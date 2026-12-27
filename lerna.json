@@ -1,10 +1,12 @@
 {
+  "npmClient": "yarn",
   "stream": true,
   "version": "5.0.6",
   "nx": true,
   "command": {
     "publish": {
-      "message": "ci(release): publish [skip ci]"
+      "message": "ci(release): publish [skip ci]",
+      "createRelease": "github"
     }
   },
   "changelogPreset": {
