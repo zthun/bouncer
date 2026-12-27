@@ -14,7 +14,8 @@
   "scripts": {
     "build": "vite build",
     "debug": "tsx --inspect=0.0.0.0:9229 ./src/main.mts",
-    "start": "node ./dist/main.js"
+    "start": "node ./dist/main.js",
+    "sync": "janitor sync-docker-to-npm @zthun/bouncer-cli"
   },
   "publishConfig": {
     "access": "public"
