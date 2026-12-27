@@ -48,7 +48,7 @@ steps:
         from_secret: CIRCLE_TOKEN
     commands:
       - npm install --global @zthun/janitor-cli
-      - janitor run-circle-pipeline zthun crumbtrail --branch latest --wait 10m
+      - janitor run-circle-pipeline zthun bouncer --branch latest --wait 10m
 
   - name: sync
     <<: *docker-build
