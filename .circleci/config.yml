@@ -6,6 +6,13 @@ executors:
       image: ubuntu-2404:current
 
 jobs:
+  # NOTE: This job intentionally only builds and publishes; checks, analysis,
+  # and tests are not re-run here. Woodpecker cannot generate an OIDC token
+  # that npm trusted publishing will accept, so CircleCI is used as a
+  # temporary workaround for npm publishing. CircleCI releases the branch
+  # HEAD, so if a newer commit lands on latest while an earlier Woodpecker
+  # pipeline is running, the newer commit is published even if its own
+  # Woodpecker checks have not yet passed. This is acceptable for now.
   release:
     executor: system
     environment:
