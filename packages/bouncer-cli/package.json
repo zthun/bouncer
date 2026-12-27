@@ -25,6 +25,7 @@
     "@zthun/lumberjacky-log": "^4.0.17"
   },
   "devDependencies": {
+    "@zthun/janitor-cli": "^21.4.1",
     "@zthun/janitor-ts-config": "^21.3.3",
     "@zthun/janitor-vite": "^21.3.3",
     "tsx": "^4.23.16",
