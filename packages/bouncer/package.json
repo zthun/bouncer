@@ -26,17 +26,17 @@
   },
   "dependencies": {
     "@zthun/crumbtrail-fs": "^3.0.9",
-    "@zthun/helpful-fn": "^11.3.4",
+    "@zthun/helpful-fn": "^11.4.0",
     "@zthun/lumberjacky-log": "^4.0.17",
-    "@zthun/webigail-url": "^5.2.4",
+    "@zthun/webigail-url": "^5.2.5",
     "cosmiconfig": "^10.0.1",
     "lodash-es": "^4.18.1"
   },
   "devDependencies": {
     "@types/lodash-es": "^4.17.12",
     "@zthun/janitor-ts-config": "^21.3.3",
-    "@zthun/janitor-vite": "^21.3.3",
-    "tsx": "^4.23.16",
+    "@zthun/janitor-vite": "^21.4.2",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
