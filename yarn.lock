@@ -3660,7 +3660,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@zthun/bouncer-cli@workspace:packages/bouncer-cli"
   dependencies:
-    "@zthun/bouncer": "npm:^5.0.7"
+    "@zthun/bouncer": "npm:^5.0.8"
     "@zthun/janitor-cli": "npm:^21.4.3"
     "@zthun/janitor-ts-config": "npm:^21.3.3"
     "@zthun/janitor-vite": "npm:^21.4.2"
@@ -3697,7 +3697,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/bouncer@npm:^5.0.7, @zthun/bouncer@workspace:packages/bouncer":
+"@zthun/bouncer@npm:^5.0.8, @zthun/bouncer@workspace:packages/bouncer":
   version: 0.0.0-use.local
   resolution: "@zthun/bouncer@workspace:packages/bouncer"
   dependencies:
